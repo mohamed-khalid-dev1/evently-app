@@ -1,4 +1,5 @@
 import 'package:animate_do/animate_do.dart';
+import 'package:evently_app/core/routes/app_route_name.dart';
 import 'package:evently_app/core/theme/app_colors.dart';
 import 'package:evently_app/features/onboarding/screens/onboarding_screen.dart';
 import 'package:flutter/material.dart';
@@ -24,14 +25,7 @@ class SplashScreen extends StatelessWidget {
           ),
           FadeInUpBig(
             onFinish: (direction) {
-              Navigator.pushReplacement(
-                context,
-                PageRouteBuilder(
-                  transitionDuration: Duration(seconds: 1),
-                  pageBuilder: (context, animation, secondaryAnimation) =>
-                      OnboardingScreen(),
-                ),
-              );
+              Navigator.pushReplacementNamed(context, RouteName.onboarding);
             },
             duration: Duration(seconds: 2),
             child: Hero(

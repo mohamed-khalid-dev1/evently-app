@@ -1,6 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:animated_toggle_switch/animated_toggle_switch.dart';
 import 'package:evently_app/core/provider/app_provider.dart';
+import 'package:evently_app/core/routes/app_route_name.dart';
 import 'package:evently_app/core/theme/app_colors.dart';
 import 'package:evently_app/core/widgets/custom_btn.dart';
 import 'package:evently_app/l10n/app_localizations.dart';
@@ -52,6 +53,7 @@ class OnboardingScreen extends StatelessWidget {
                 flex: 6,
                 child: Center(
                   child: ZoomIn(
+                    duration: Duration(seconds: 1),
                     child: Image.asset("assets/images/onboarding_light.png"),
                   ),
                 ),
@@ -153,7 +155,12 @@ class OnboardingScreen extends StatelessWidget {
                   Expanded(
                     child: CustomBtn(
                       text: "Let's Start",
-                      onTap: () {},
+                      onTap: () {
+                        Navigator.pushReplacementNamed(
+                          context,
+                          RouteName.login,
+                        );
+                      },
                       isLoading: false,
                     ),
                   ),

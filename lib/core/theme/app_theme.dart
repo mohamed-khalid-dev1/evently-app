@@ -4,6 +4,29 @@ import 'package:google_fonts/google_fonts.dart';
 
 abstract class AppTheme {
   static ThemeData lightTheme = ThemeData(
+    appBarTheme: AppBarTheme(
+      iconTheme: IconThemeData(
+        color: AppColors.primaryColor,
+      ),
+      centerTitle: true,
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      hintStyle: TextStyle(color: Color(0xff7B7B7B)),
+      prefixStyle: TextStyle(color: Color(0xff7B7B7B)),
+      prefixIconColor: Color(0xff7B7B7B),
+      suffixIconColor: Color(0xff7B7B7B),
+      suffixStyle: TextStyle(color: Color(0xff7B7B7B)),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: Color(0xff7B7B7B)),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: Color(0xff7B7B7B)),
+      ),
+    ),
     fontFamily: GoogleFonts.cairo().fontFamily,
     primaryColor: AppColors.primaryColor,
     scaffoldBackgroundColor: AppColors.lightColor,
@@ -29,6 +52,29 @@ abstract class AppTheme {
     ),
   );
   static ThemeData darkTheme = ThemeData(
+    appBarTheme: AppBarTheme(
+      iconTheme: IconThemeData(
+        color: AppColors.primaryColor,
+      ),
+      centerTitle: true,
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      hintStyle: TextStyle(color: Color(0xffF4EBDC)),
+      prefixStyle: TextStyle(color: Color(0xffF4EBDC)),
+      prefixIconColor: Color(0xffF4EBDC),
+      suffixIconColor: Color(0xffF4EBDC),
+      suffixStyle: TextStyle(color: Color(0xffF4EBDC)),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: AppColors.primaryColor),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: AppColors.primaryColor),
+      ),
+    ),
     fontFamily: GoogleFonts.cairo().fontFamily,
     primaryColor: AppColors.primaryColor,
     scaffoldBackgroundColor: AppColors.darkColor,
