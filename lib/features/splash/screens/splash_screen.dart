@@ -1,7 +1,7 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:evently_app/core/routes/app_route_name.dart';
 import 'package:evently_app/core/theme/app_colors.dart';
-import 'package:evently_app/features/onboarding/screens/onboarding_screen.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -25,7 +25,11 @@ class SplashScreen extends StatelessWidget {
           ),
           FadeInUpBig(
             onFinish: (direction) {
-              Navigator.pushReplacementNamed(context, RouteName.onboarding);
+              if (FirebaseAuth.instance.currentUser != null) {
+                Navigator.pushReplacementNamed(context, RouteName.layout);
+              } else {
+                Navigator.pushReplacementNamed(context, RouteName.onboarding);
+              }
             },
             duration: Duration(seconds: 2),
             child: Hero(

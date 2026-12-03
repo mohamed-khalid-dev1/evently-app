@@ -4,10 +4,21 @@ import 'package:google_fonts/google_fonts.dart';
 
 abstract class AppTheme {
   static ThemeData lightTheme = ThemeData(
-    appBarTheme: AppBarTheme(
-      iconTheme: IconThemeData(
-        color: AppColors.primaryColor,
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: AppColors.primaryColor,
+      type: BottomNavigationBarType.fixed,
+      unselectedItemColor: Colors.white,
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: AppColors.primaryColor,
+      elevation: 0,
+      shape: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(360),
+        borderSide: BorderSide(color: Colors.white, width: 4),
       ),
+    ),
+    appBarTheme: AppBarTheme(
+      iconTheme: IconThemeData(color: AppColors.primaryColor),
       centerTitle: true,
       backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
@@ -25,6 +36,14 @@ abstract class AppTheme {
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide(color: Color(0xff7B7B7B)),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: Colors.red),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: Colors.red),
       ),
     ),
     fontFamily: GoogleFonts.cairo().fontFamily,
@@ -52,10 +71,21 @@ abstract class AppTheme {
     ),
   );
   static ThemeData darkTheme = ThemeData(
-    appBarTheme: AppBarTheme(
-      iconTheme: IconThemeData(
-        color: AppColors.primaryColor,
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      backgroundColor: AppColors.darkColor,
+      type: BottomNavigationBarType.fixed,
+      unselectedItemColor: Colors.white,
+    ),
+    floatingActionButtonTheme: FloatingActionButtonThemeData(
+      backgroundColor: AppColors.darkColor,
+      elevation: 0,
+      shape: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(360),
+        borderSide: BorderSide(color: Colors.white, width: 4),
       ),
+    ),
+    appBarTheme: AppBarTheme(
+      iconTheme: IconThemeData(color: AppColors.primaryColor),
       centerTitle: true,
       backgroundColor: Colors.transparent,
       surfaceTintColor: Colors.transparent,
@@ -73,6 +103,14 @@ abstract class AppTheme {
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide(color: AppColors.primaryColor),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: Colors.red),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide(color: Colors.red),
       ),
     ),
     fontFamily: GoogleFonts.cairo().fontFamily,

@@ -12,5 +12,10 @@
 "name" :"Name",
 "rePassword" :"Re Password",
 "haveAccount" :"Already Have Account ? ",
-"resetPassword" :"Reset Password"
+"resetPassword" :"Reset Password",
+"arabic" :"Arabic",
+"english":"English",
+"light":"Light",
+"dark":"Dark",
+"logout":"Logout"
 }

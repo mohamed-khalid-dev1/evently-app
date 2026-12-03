@@ -33,161 +33,203 @@ class RegisterScreen extends StatelessWidget {
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: IntrinsicHeight(
                     child: Consumer<AuthProvider>(
-                      builder: (context, provider, child) => Column(
-                        children: [
-                          Spacer(),
-                          Center(
-                            child: Hero(
-                              tag: "logo",
-                              child: Image.asset("assets/logo/app_logo.png"),
+                      builder: (context, provider, child) => Form(
+                        key: provider.formKey,
+                        child: Column(
+                          children: [
+                            Spacer(),
+                            Center(
+                              child: Hero(
+                                tag: "logo",
+                                child: Image.asset("assets/logo/app_logo.png"),
+                              ),
                             ),
-                          ),
 
-                          Hero(
-                            tag: "appName",
-                            child: Material(
-                              elevation: 0,
-                              color: Colors.transparent,
-                              child: Text(
-                                localization!.title,
-                                style: GoogleFonts.jockeyOne(
-                                  color: AppColors.primaryColor,
-                                  fontSize: 36,
-                                ),
-                              ),
-                            ),
-                          ),
-                          Spacer(),
-                          TextFormField(
-                            controller: provider.nameController,
-                            onTapOutside: (event) {
-                              FocusManager.instance.primaryFocus?.unfocus();
-                            },
-                            decoration: InputDecoration(
-                              prefixIcon: Icon(Icons.person),
-                              hintText: localization.name,
-                            ),
-                          ),
-                          SizedBox(height: 12),
-                          TextFormField(
-                            controller: provider.emailController,
-                            onTapOutside: (event) {
-                              FocusManager.instance.primaryFocus?.unfocus();
-                            },
-                            decoration: InputDecoration(
-                              prefixIcon: Icon(Icons.mail),
-                              hintText: localization.email,
-                            ),
-                          ),
-                          SizedBox(height: 12),
-                          StatefulBuilder(
-                            builder: (context, setState) => TextFormField(
-                              controller: provider.passwordController,
-                              onTapOutside: (event) {
-                                FocusManager.instance.primaryFocus?.unfocus();
-                              },
-                              obscureText: isShowPassword,
-                              decoration: InputDecoration(
-                                prefixIcon: Icon(Icons.lock),
-                                hintText: localization.password,
-                                suffixIcon: InkWell(
-                                  onTap: () {
-                                    isShowPassword = !isShowPassword;
-                                    setState(() {});
-                                  },
-                                  child: Icon(
-                                    isShowPassword
-                                        ? Icons.visibility_off
-                                        : Icons.visibility,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          SizedBox(height: 12),
-                          StatefulBuilder(
-                            builder: (context, setState) => TextFormField(
-                              controller: provider.rePasswordController,
-                              onTapOutside: (event) {
-                                FocusManager.instance.primaryFocus?.unfocus();
-                              },
-                              obscureText: isViewPassword,
-                              decoration: InputDecoration(
-                                prefixIcon: Icon(Icons.lock),
-                                hintText: localization.rePassword,
-                                suffixIcon: InkWell(
-                                  onTap: () {
-                                    isViewPassword = !isViewPassword;
-                                    setState(() {});
-                                  },
-                                  child: Icon(
-                                    isViewPassword
-                                        ? Icons.visibility_off
-                                        : Icons.visibility,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          Spacer(),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: CustomBtn(
-                                  text: localization.createAccount,
-                                  onTap: () async {},
-                                ),
-                              ),
-                            ],
-                          ),
-                          Spacer(),
-                          Text.rich(
-                            TextSpan(
-                              text: localization.haveAccount,
-                              style: TextStyle(fontWeight: FontWeight.bold),
-                              children: [
-                                TextSpan(
-                                  text: localization.login,
-                                  style: theme.textTheme.bodyLarge!.copyWith(
+                            Hero(
+                              tag: "appName",
+                              child: Material(
+                                elevation: 0,
+                                color: Colors.transparent,
+                                child: Text(
+                                  localization!.title,
+                                  style: GoogleFonts.jockeyOne(
                                     color: AppColors.primaryColor,
-                                    fontWeight: FontWeight.bold,
-                                    fontStyle: FontStyle.italic,
-                                    decoration: TextDecoration.underline,
-                                    decorationColor: AppColors.primaryColor,
+                                    fontSize: 36,
                                   ),
-                                  recognizer: TapGestureRecognizer()
-                                    ..onTap = () {
-                                      Navigator.pushReplacementNamed(
-                                        context,
-                                        RouteName.login,
-                                      );
+                                ),
+                              ),
+                            ),
+                            Spacer(),
+                            TextFormField(
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return "please enter name";
+                                } else {
+                                  return null;
+                                }
+                              },
+                              controller: provider.nameController,
+                              onTapOutside: (event) {
+                                FocusManager.instance.primaryFocus?.unfocus();
+                              },
+                              decoration: InputDecoration(
+                                prefixIcon: Icon(Icons.person),
+                                hintText: localization.name,
+                              ),
+                            ),
+                            SizedBox(height: 12),
+                            TextFormField(
+                              validator: (value) {
+                                final bool emailValid = RegExp(
+                                  r"^[a-zA-Z0-9.a-zA-Z0-9.!#$%&'*+-/=?^_`{|}~]+@[a-zA-Z0-9]+\.[a-zA-Z]+",
+                                ).hasMatch(value!);
+                                if (value == null || value.isEmpty) {
+                                  return "please enter Email";
+                                } else if (!emailValid) {
+                                  return "please enter valid Email";
+                                } else {
+                                  return null;
+                                }
+                              },
+                              controller: provider.emailController,
+                              onTapOutside: (event) {
+                                FocusManager.instance.primaryFocus?.unfocus();
+                              },
+                              decoration: InputDecoration(
+                                prefixIcon: Icon(Icons.mail),
+                                hintText: localization.email,
+                              ),
+                            ),
+                            SizedBox(height: 12),
+                            StatefulBuilder(
+                              builder: (context, setState) => TextFormField(
+                                validator: (value) {
+                                  if (value == null || value.isEmpty) {
+                                    return "please enter password";
+                                  } else if (value.length < 6) {
+                                    return "must be length more 6 number";
+                                  } else {
+                                    return null;
+                                  }
+                                },
+                                controller: provider.passwordController,
+                                onTapOutside: (event) {
+                                  FocusManager.instance.primaryFocus?.unfocus();
+                                },
+                                obscureText: isShowPassword,
+                                decoration: InputDecoration(
+                                  prefixIcon: Icon(Icons.lock),
+                                  hintText: localization.password,
+                                  suffixIcon: InkWell(
+                                    onTap: () {
+                                      isShowPassword = !isShowPassword;
+                                      setState(() {});
                                     },
+                                    child: Icon(
+                                      isShowPassword
+                                          ? Icons.visibility_off
+                                          : Icons.visibility,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            SizedBox(height: 12),
+                            StatefulBuilder(
+                              builder: (context, setState) => TextFormField(
+                                validator: (value) {
+                                  if (value !=
+                                      provider.passwordController.text) {
+                                    return "password not matched";
+                                  } else {
+                                    return null;
+                                  }
+                                },
+                                controller: provider.rePasswordController,
+                                onTapOutside: (event) {
+                                  FocusManager.instance.primaryFocus?.unfocus();
+                                },
+                                obscureText: isViewPassword,
+                                decoration: InputDecoration(
+                                  prefixIcon: Icon(Icons.lock),
+                                  hintText: localization.rePassword,
+                                  suffixIcon: InkWell(
+                                    onTap: () {
+                                      isViewPassword = !isViewPassword;
+                                      setState(() {});
+                                    },
+                                    child: Icon(
+                                      isViewPassword
+                                          ? Icons.visibility_off
+                                          : Icons.visibility,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Spacer(),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: CustomBtn(
+                                    isLoading: provider.isLoading,
+                                    text: localization.createAccount,
+                                    onTap: () {
+                                      provider.createAccount(context);
+                                    },
+                                  ),
                                 ),
                               ],
                             ),
-                          ),
-                          Spacer(),
-                          AnimatedToggleSwitch<String>.rolling(
-                            textDirection: TextDirection.ltr,
-                            height: 40,
-                            current: appProvider.local,
-                            values: ["en", "ar"],
-                            onChanged: (value) {
-                              appProvider.changeLanguage(value);
-                            },
-                            iconList: [
-                              Image.asset("assets/icons/en.png"),
-                              Image.asset("assets/icons/ar.png"),
-                            ],
-                            indicatorIconScale: 1.2,
-                            style: ToggleStyle(
-                              backgroundColor: Colors.transparent,
-                              borderColor: AppColors.primaryColor,
-                              indicatorColor: AppColors.primaryColor,
+                            Spacer(),
+                            Text.rich(
+                              TextSpan(
+                                text: localization.haveAccount,
+                                style: TextStyle(fontWeight: FontWeight.bold),
+                                children: [
+                                  TextSpan(
+                                    text: localization.login,
+                                    style: theme.textTheme.bodyLarge!.copyWith(
+                                      color: AppColors.primaryColor,
+                                      fontWeight: FontWeight.bold,
+                                      fontStyle: FontStyle.italic,
+                                      decoration: TextDecoration.underline,
+                                      decorationColor: AppColors.primaryColor,
+                                    ),
+                                    recognizer: TapGestureRecognizer()
+                                      ..onTap = () {
+                                        Navigator.pushReplacementNamed(
+                                          context,
+                                          RouteName.login,
+                                        );
+                                      },
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          Spacer(),
-                        ],
+                            Spacer(),
+                            AnimatedToggleSwitch<String>.rolling(
+                              textDirection: TextDirection.ltr,
+                              height: 40,
+                              current: appProvider.local,
+                              values: ["en", "ar"],
+                              onChanged: (value) {
+                                appProvider.changeLanguage(value);
+                              },
+                              iconList: [
+                                Image.asset("assets/icons/en.png"),
+                                Image.asset("assets/icons/ar.png"),
+                              ],
+                              indicatorIconScale: 1.2,
+                              style: ToggleStyle(
+                                backgroundColor: Colors.transparent,
+                                borderColor: AppColors.primaryColor,
+                                indicatorColor: AppColors.primaryColor,
+                              ),
+                            ),
+                            Spacer(),
+                          ],
+                        ),
                       ),
                     ),
                   ),
